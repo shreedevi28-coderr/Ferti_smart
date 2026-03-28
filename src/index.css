@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 150 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 30% 12%;
+
+    --primary: 153 35% 30%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 140 25% 94%;
+    --secondary-foreground: 153 35% 20%;
+
+    --muted: 140 15% 92%;
+    --muted-foreground: 150 15% 42%;
+
+    --accent: 153 50% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 140 25% 82%;
+    --input: 140 25% 82%;
+    --ring: 153 35% 30%;
+
+    --radius: 1rem;
+
+    /* FertiSmart custom tokens */
+    --fs-g1: 153 47% 11%;
+    --fs-g2: 153 43% 19%;
+    --fs-g3: 153 38% 30%;
+    --fs-g4: 153 45% 50%;
+    --fs-g5: 147 40% 71%;
+    --fs-g6: 140 52% 90%;
+    --fs-gold: 43 73% 66%;
+    --fs-gold2: 24 89% 67%;
+    --fs-cream: 40 50% 97%;
+    --fs-danger: 0 72% 55%;
+    --fs-warn: 24 89% 67%;
+    --fs-ok: 153 55% 40%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+/* Map iframe styles */
+.map-iframe {
+  border-radius: 12px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--fs-g6));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--fs-g5));
+  border-radius: 3px;
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.animate-blink {
+  animation: blink 1.2s infinite;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 0.8s linear infinite;
+}
+
+/* Playfair Display utility */
+.font-display {
+  font-family: 'Playfair Display', serif;
+}
